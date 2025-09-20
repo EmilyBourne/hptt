@@ -1,13 +1,13 @@
 CXX_FLAGS=-O3 -std=c++11 -DNDEBUG
 INCLUDE_PATH=-I./include/
 
-ifeq ($(CXX),icpc)
+ifneq '' '$(findstring icpc,$(CXX))'
 CXX_FLAGS += -qopenmp -xhost 
 else
-ifeq ($(CXX),g++)
+ifneq '' '$(findstring clang++,$(CXX))'
 CXX_FLAGS += -fopenmp -march=native 
 else
-ifeq ($(CXX),clang++)
+ifneq '' '$(findstring g++,$(CXX))'
 CXX_FLAGS += -fopenmp -march=native
 endif
 endif
